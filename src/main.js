@@ -10,44 +10,11 @@ const ACCENT = {
 const ICON = { laser: '✦', efeitos: '✺', fluidos: '◉', pangolin: '⌁', l8: '◈' };
 const LABEL = { laser: 'Laser', efeitos: 'Efeito especial', fluidos: 'Fluido', pangolin: 'Pangolin', l8: 'L8' };
 
-// Fotos salvas em public/images/produtos (origem: site atual da Electra Light e pangolin.com)
-const IMG = import.meta.env.BASE_URL + 'images/produtos/';
+import { products } from './produtos.js';
 
-// Catálogo com base nos produtos do site atual.
-// fit: 'cover' = foto de cena (preenche o quadro); padrão = produto recortado no fundo branco.
-const products = [
-  { cat: 'laser', name: 'Laser 5W', desc: 'Laser show para eventos e casas noturnas.', img: 'laser-5w.jpg' },
-  { cat: 'laser', name: 'Laser 10W', desc: 'Mais potência para palcos médios.', img: 'laser-10w.jpg' },
-  { cat: 'laser', name: 'Laser 30W', desc: 'Alto impacto para grandes produções.', img: 'laser-30w.jpg' },
-  { cat: 'laser', name: 'Laser 50W', desc: 'Topo de linha para espetáculos de grande escala.', img: 'laser-50w.jpg' },
-  { cat: 'efeitos', name: 'Fire Machine Single', desc: 'Máquina de fogo com controle DMX.', img: 'fire-machine-single.jpg' },
-  { cat: 'efeitos', name: 'Snow 2200 DMX Pro', desc: 'Máquina de neve profissional com DMX.', img: 'snow-2200-dmx-pro.jpg' },
-  { cat: 'efeitos', name: 'Snow 900 CR', desc: 'Máquina de neve compacta.', img: 'snow-900-cr.jpg' },
-  { cat: 'efeitos', name: 'Snow 900 CR Color', desc: 'Máquina de neve com iluminação RGB.', img: 'snow-900-cr-color.jpg' },
-  { cat: 'efeitos', name: 'Mini Bubble', desc: 'Máquina de bolhas, disco simples.', img: 'mini-bubble.jpg' },
-  { cat: 'efeitos', name: 'Big Bubble', desc: 'Máquina de bolhas, disco duplo.', img: 'big-bubble.jpg' },
-  { cat: 'efeitos', name: 'Smoke Bubble Machine', desc: 'Bolhas com fumaça.', img: 'smoke-bubble.jpg' },
-  { cat: 'efeitos', name: 'Turbo Jet CO2', desc: 'Jato de CO2 com DMX Color.', img: 'turbo-jet-co2.jpg' },
-  { cat: 'efeitos', name: 'Low Fog 3000W', desc: 'Efeito de gelo seco, fumaça baixa.', img: 'low-fog-3000w.jpg' },
-  { cat: 'efeitos', name: 'Máquina de fumaça Pro', desc: 'Linha profissional de fumaça.', img: 'maquina-fumaca-pro.jpg' },
-  { cat: 'efeitos', name: 'Refil para Fire Machine', desc: 'Refil Yellow.', img: 'refil-fire-machine.jpg' },
-  { cat: 'efeitos', name: 'Botão de disparo', desc: 'Para Fire Machine e CO2.', img: 'botao-disparo.jpg' },
-  { cat: 'fluidos', name: 'Fluido Neve', desc: 'Com laudo técnico de químico responsável.', img: 'fluido-neve.jpg' },
-  { cat: 'fluidos', name: 'Fluido Bolha', desc: 'Com laudo técnico de químico responsável.', img: 'fluido-bolha.jpg' },
-  { cat: 'fluidos', name: 'Fluido Jet CO²', desc: 'Com laudo técnico de químico responsável.', img: 'fluido-jet-co2.jpg' },
-  { cat: 'fluidos', name: 'Fluido Low Fog', desc: 'Com laudo técnico de químico responsável.', img: 'fluido-low-fog.jpg' },
-  { cat: 'fluidos', name: 'Fluido Fumaça', desc: 'Com laudo técnico de químico responsável.', img: 'fluido-fumaca.jpg' },
-  { cat: 'fluidos', name: 'Fluido Haze base água', desc: 'Com laudo técnico de químico responsável.', img: 'fluido-haze.jpg' },
-  { cat: 'pangolin', name: 'QuickShow + FB3QS', desc: 'Controle de laser completo, fácil de usar.', img: 'quickshow-fb3qs.webp' },
-  { cat: 'pangolin', name: 'QuickShow FB4', desc: 'Hardware FB4 com QuickShow.', img: 'quickshow-fb4.webp' },
-  { cat: 'pangolin', name: 'Beyond', desc: 'Software avançado de laser show.', img: 'beyond.webp', fit: 'dark' },
-  { cat: 'pangolin', name: 'Kvant / Unity', desc: 'Sistemas de laser show e projetos especiais.', img: 'kvant-unity.webp', fit: 'cover' },
-  { cat: 'l8', name: 'L8 CE / CE2 / CE3', desc: 'Licenças do visualizador 3D.', img: 'l8-ce.png' },
-  { cat: 'l8', name: 'L8 Media', desc: 'Licença com dongle.', img: 'l8-media.jpg' },
-  { cat: 'l8', name: 'L8 Trace', desc: 'Licença com dongle.', img: 'l8-trace.jpg', fit: 'cover' },
-  { cat: 'l8', name: 'L8 Unlimited', desc: 'Licença completa com dongle.', img: 'l8-unlimited.jpg', fit: 'cover' },
-  { cat: 'l8', name: 'Upgrades L8', desc: 'Do CE ao Unlimited, entre versões.', img: 'l8-upgrade.jpg' },
-];
+// Fotos salvas em public/images/produtos (origem: site antigo da Electra Light e pangolin.com)
+const IMG = import.meta.env.BASE_URL + 'images/produtos/';
+const GAL = IMG + 'galeria/';
 
 const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
@@ -86,24 +53,131 @@ function render(filter = currentFilter) {
           ${addBtn(p)}
         </div>
         <div class="product-body">
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
+          <h3><button type="button" class="product-open" data-open="${p.name}">${p.name}</button></h3>
+          ${p.chips ? `<ul class="spec-chips">${p.chips.map((c) => `<li>${c}</li>`).join('')}</ul>` : `<p>${p.desc}</p>`}
+          <span class="more-info" aria-hidden="true">Ver detalhes e fotos →</span>
         </div>
       </li>`
     )
     .join('');
 }
 
-grid.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-add]');
-  if (!btn) return;
-  const name = btn.dataset.add;
+function toggleQuote(name) {
   quote.has(name) ? quote.delete(name) : quote.add(name);
   saveQuote();
-  const card = btn.closest('.product');
-  card.classList.toggle('in-quote', quote.has(name));
-  btn.outerHTML = addBtn(byName(name));
+  grid.querySelectorAll('.product').forEach((card) => {
+    const btn = card.querySelector('[data-add]');
+    if (btn && btn.dataset.add === name) {
+      card.classList.toggle('in-quote', quote.has(name));
+      btn.outerHTML = addBtn(byName(name));
+    }
+  });
   updateQuoteUI(true);
+}
+
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-add]');
+  if (btn) return toggleQuote(btn.dataset.add);
+  // Clique em qualquer parte do cartão abre os detalhes
+  const card = e.target.closest('.product');
+  if (card) openProduct(card.querySelector('[data-open]').dataset.open);
+});
+
+// ---------- Janela de detalhes do produto ----------
+const pm = document.getElementById('product-modal');
+const pmMain = document.getElementById('pm-main');
+const pmThumbs = document.getElementById('pm-thumbs');
+let pmProduct = null;
+let pmMedia = [];
+let pmIndex = 0;
+
+function mediaOf(p) {
+  const list = [{ type: 'img', src: IMG + p.img, fit: p.fit }];
+  (p.gallery || []).forEach((g) => list.push({ type: 'img', src: GAL + g }));
+  if (p.video) list.push({ type: 'video', id: p.video });
+  return list;
+}
+
+function showMedia(i) {
+  pmIndex = (i + pmMedia.length) % pmMedia.length;
+  const m = pmMedia[pmIndex];
+  pmMain.className = 'pm-main' + (m.fit ? ' is-' + m.fit : '') + (m.type === 'video' ? ' is-video' : '');
+  pmMain.innerHTML =
+    m.type === 'video'
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${m.id}?autoplay=1&rel=0" title="Vídeo: ${pmProduct.name}"
+           allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : `<img src="${m.src}" alt="${pmProduct.name} – foto ${pmIndex + 1}" />`;
+  pmThumbs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === pmIndex)));
+  document.getElementById('pm-count').textContent = `${pmIndex + 1} / ${pmMedia.length}`;
+  const multi = pmMedia.length > 1;
+  pm.querySelectorAll('.pm-nav').forEach((b) => (b.hidden = !multi));
+}
+
+function renderModalQuote() {
+  const on = quote.has(pmProduct.name);
+  const b = document.getElementById('pm-add');
+  b.classList.toggle('on', on);
+  b.textContent = on ? '✓ Na lista de orçamento' : '+ Adicionar à lista de orçamento';
+}
+
+function openProduct(name) {
+  const p = byName(name);
+  if (!p) return;
+  pmProduct = p;
+  pmMedia = mediaOf(p);
+  pm.style.setProperty('--accent', ACCENT[p.cat]);
+  document.getElementById('pm-cat').textContent = LABEL[p.cat];
+  document.getElementById('pm-title').textContent = p.name;
+  document.getElementById('pm-chips').innerHTML = (p.chips || []).map((c) => `<li>${c}</li>`).join('');
+  document.getElementById('pm-about').textContent = p.about || p.desc;
+  document.getElementById('pm-specs').innerHTML = (p.specs || [])
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+    .join('');
+  const note = document.getElementById('pm-note');
+  note.textContent = p.note || '';
+  note.hidden = !p.note;
+  document.getElementById('pm-ask').href = waLink(`Olá! Gostaria de saber mais sobre: ${p.name}`);
+  pmThumbs.innerHTML = pmMedia
+    .map((m, k) =>
+      m.type === 'video'
+        ? `<li><button type="button" data-k="${k}" class="pm-thumb-video" aria-label="Ver vídeo"><img src="https://i.ytimg.com/vi/${m.id}/mqdefault.jpg" alt="" /><span>▶</span></button></li>`
+        : `<li><button type="button" data-k="${k}" aria-label="Ver foto ${k + 1}"><img src="${m.src}" alt="" /></button></li>`
+    )
+    .join('');
+  pmThumbs.hidden = pmMedia.length < 2;
+  renderModalQuote();
+  showMedia(0);
+  pm.showModal();
+  pm.querySelector('.pm-body').scrollTop = 0;
+}
+
+pmThumbs.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-k]');
+  if (b) showMedia(+b.dataset.k);
+});
+pm.querySelector('.pm-prev').addEventListener('click', () => showMedia(pmIndex - 1));
+pm.querySelector('.pm-next').addEventListener('click', () => showMedia(pmIndex + 1));
+document.getElementById('pm-close').addEventListener('click', () => pm.close());
+document.getElementById('pm-add').addEventListener('click', () => {
+  toggleQuote(pmProduct.name);
+  renderModalQuote();
+});
+pm.addEventListener('click', (e) => {
+  if (e.target === pm) pm.close();
+});
+pm.addEventListener('close', () => (pmMain.innerHTML = '')); // para o vídeo ao fechar
+pm.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') showMedia(pmIndex + 1);
+  if (e.key === 'ArrowLeft') showMedia(pmIndex - 1);
+});
+// Arrastar para o lado no celular
+let touchX = null;
+pmMain.addEventListener('touchstart', (e) => (touchX = e.touches[0].clientX), { passive: true });
+pmMain.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) showMedia(pmIndex + (dx < 0 ? 1 : -1));
+  touchX = null;
 });
 
 // Barra flutuante + gaveta

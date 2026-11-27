@@ -425,6 +425,33 @@
     <button type="button" id="consent-ok">OK</button>
   </div>
 
+  <!-- Detalhes do produto -->
+  <dialog class="product-modal" id="product-modal" aria-labelledby="pm-title">
+    <button type="button" class="pm-close" id="pm-close" aria-label="Fechar">×</button>
+    <div class="pm-gallery">
+      <div class="pm-stage">
+        <div class="pm-main" id="pm-main"></div>
+        <button type="button" class="pm-nav pm-prev" aria-label="Foto anterior">‹</button>
+        <button type="button" class="pm-nav pm-next" aria-label="Próxima foto">›</button>
+        <span class="pm-count" id="pm-count"></span>
+      </div>
+      <ul class="pm-thumbs" id="pm-thumbs"></ul>
+    </div>
+    <div class="pm-body">
+      <p class="pm-cat" id="pm-cat"></p>
+      <h2 id="pm-title"></h2>
+      <ul class="spec-chips pm-chips" id="pm-chips"></ul>
+      <p class="pm-about" id="pm-about"></p>
+      <h3 class="pm-sub">Ficha técnica</h3>
+      <dl class="pm-specs" id="pm-specs"></dl>
+      <p class="pm-note" id="pm-note"></p>
+      <div class="pm-actions">
+        <button type="button" class="btn" id="pm-add">+ Adicionar à lista de orçamento</button>
+        <a class="btn btn-ghost" id="pm-ask" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Lista de orçamento -->
   <button class="quote-bar" id="quote-bar" type="button" hidden aria-haspopup="dialog">
     <span class="quote-thumbs" id="quote-thumbs" aria-hidden="true"></span>

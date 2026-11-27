@@ -242,20 +242,27 @@ document.querySelectorAll('.section-title, .cat-card, .rep-card, .info-card, .st
 
 document.getElementById('ano').textContent = new Date().getFullYear();
 
-// Política de privacidade: fica fechada; links "#privacidade" abrem e rolam até ela
-const privacy = document.getElementById('privacy-details');
-function openPrivacy() {
-  privacy.open = true;
-  privacy.scrollIntoView({ behavior: 'smooth', block: 'start' });
+// Seções recolhidas (privacidade e downloads): ficam fechadas; links para elas abrem e rolam até lá
+const collapsible = {
+  '#privacidade': { box: document.getElementById('privacy-details'), target: document.getElementById('privacy-details') },
+  '#downloads': { box: document.getElementById('downloads-details'), target: document.getElementById('downloads') },
+};
+function openSection(hash) {
+  const s = collapsible[hash];
+  if (!s) return;
+  s.box.open = true;
+  s.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-document.querySelectorAll('a[href="#privacidade"]').forEach((a) =>
-  a.addEventListener('click', (e) => {
-    e.preventDefault();
-    history.replaceState(null, '', '#privacidade');
-    openPrivacy();
-  })
+Object.keys(collapsible).forEach((hash) =>
+  document.querySelectorAll(`a[href="${hash}"]`).forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.replaceState(null, '', hash);
+      openSection(hash);
+    })
+  )
 );
-if (location.hash === '#privacidade') openPrivacy();
+openSection(location.hash);
 
 // Aviso de uso de dados: aparece até o visitante clicar em OK
 const consent = document.getElementById('consent');

@@ -374,6 +374,39 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
   .map-info { width: auto; margin: 0; border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
 }
 
+/* Downloads */
+.dl-details { border-top: 0; padding: 0; }
+.dl-summary {
+  list-style: none; display: flex; align-items: center; gap: 1rem; cursor: pointer;
+  padding: 1rem 1.25rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); transition: border-color .2s;
+}
+.dl-summary::-webkit-details-marker { display: none; }
+.dl-summary:hover { border-color: var(--brand); }
+.dl-summary-text { font-weight: 700; }
+.dl-summary-count { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.dl-summary .privacy-toggle { flex-shrink: 0; color: var(--brand); border-color: var(--brand); }
+.dl-details[open] .dl-summary { border-color: var(--brand); margin-bottom: 1.25rem; }
+.dl-details[open] .privacy-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.dl-details[open] .dl-grid { animation: fadeIn .3s ease both; }
+@media (max-width: 560px) { .dl-summary-count { display: none; } .dl-summary-text { margin-right: auto; } }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; align-items: start; }
+.dl-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+.dl-card h3 { font-size: 1.2rem; margin-bottom: .9rem; }
+.dl-sub { margin: 1.1rem 0 .45rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.dl-sub small { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+.dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.dl-list a {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .75rem;
+  padding: .6rem .75rem; border-radius: 10px; text-decoration: none; color: var(--text);
+  background: rgb(255 255 255 / .03); border: 1px solid transparent; transition: border-color .2s, background .2s;
+}
+.dl-list a:hover { border-color: var(--brand); background: rgb(255 242 18 / .06); }
+.dl-name { font-size: .92rem; font-weight: 500; }
+.dl-meta { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.dl-arrow { color: var(--brand); font-weight: 700; }
+.dl-note { margin: 1rem 0 0; font-size: .8rem; color: var(--muted); }
+
 /* Política de privacidade (compacta) */
 .privacy { padding-block: 1.5rem; }
 .privacy-details { border-top: 0; padding: 0; }

@@ -118,7 +118,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="prod-title" class="section-title">Produtos</h2>
-          <p>Escolha uma categoria e peça seu orçamento direto pelo WhatsApp.</p>
+          <p>Toque no <strong>+</strong> dos produtos que interessam e envie tudo num único orçamento.</p>
         </div>
         <div class="filters" role="tablist" aria-label="Categorias de produto">
           <button role="tab" aria-selected="true" data-filter="todos">Todos</button>
@@ -266,7 +266,33 @@
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/551144257841" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <!-- Lista de orçamento -->
+  <button class="quote-bar" id="quote-bar" type="button" hidden aria-haspopup="dialog">
+    <span class="quote-thumbs" id="quote-thumbs" aria-hidden="true"></span>
+    <span class="quote-text"><strong id="quote-count">0 itens</strong><span class="quote-rest"> na sua lista de orçamento</span></span>
+    <span class="quote-go">Ver lista →</span>
+  </button>
+
+  <dialog class="quote-drawer" id="quote-drawer" aria-labelledby="quote-title">
+    <div class="drawer-inner">
+      <header class="drawer-head">
+        <h2 id="quote-title">Seu orçamento</h2>
+        <button type="button" id="quote-close" class="drawer-close" aria-label="Fechar">×</button>
+      </header>
+      <p class="drawer-empty" id="quote-empty">Sua lista está vazia. Toque no + de um produto para adicionar.</p>
+      <ul class="quote-list" id="quote-list"></ul>
+      <label class="field">
+        <span>Observações (quantidade, data do evento, cidade…)</span>
+        <textarea id="quote-obs" rows="3"></textarea>
+      </label>
+      <div class="drawer-actions">
+        <button type="button" class="btn" id="quote-send">Enviar orçamento pelo WhatsApp</button>
+        <button type="button" class="link-btn" id="quote-clear">Limpar lista</button>
+      </div>
+    </div>
+  </dialog>
+
+  <a class="wa-float"href="https://wa.me/551144257841" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
   </a>
 

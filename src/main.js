@@ -51,31 +51,124 @@ const products = [
 
 const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
+// ---------- Lista de orçamento (o visitante junta vários produtos e envia de uma vez) ----------
+const STORE_KEY = 'electra-orcamento';
+let quote = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+const byName = (n) => products.find((p) => p.name === n);
+const saveQuote = () => localStorage.setItem(STORE_KEY, JSON.stringify([...quote]));
+
+const ICON_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+function addBtn(p) {
+  const on = quote.has(p.name);
+  return `<button class="add${on ? ' on' : ''}" type="button" data-add="${p.name}" aria-pressed="${on}"
+            aria-label="${on ? 'Remover' : 'Adicionar'} ${p.name} ${on ? 'da' : 'à'} lista de orçamento">
+            <span class="add-icon">${on ? ICON_CHECK : ICON_PLUS}</span>
+            <span class="add-label">${on ? 'Na lista' : 'Adicionar'}</span>
+          </button>`;
+}
+
 // Render de produtos
 const grid = document.getElementById('product-grid');
-function render(filter = 'todos') {
+let currentFilter = 'todos';
+function render(filter = currentFilter) {
+  currentFilter = filter;
   const list = filter === 'todos' ? products : products.filter((p) => p.cat === filter);
   grid.innerHTML = list
     .map(
-      (p) => `
-      <li class="product" style="--accent:${ACCENT[p.cat]}">
+      (p, i) => `
+      <li class="product${quote.has(p.name) ? ' in-quote' : ''}" style="--accent:${ACCENT[p.cat]}; --i:${i}">
         <div class="product-visual${p.fit ? ' is-' + p.fit : ''}" data-icon="${ICON[p.cat]}">
           <img src="${IMG + p.img}" alt="${p.name}" loading="lazy" decoding="async" width="600" height="600"
                onerror="this.remove()" />
           <span class="chip">${LABEL[p.cat]}</span>
+          ${addBtn(p)}
         </div>
         <div class="product-body">
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
-          <a class="buy" href="${waLink(`Olá! Gostaria de um orçamento para: ${p.name}`)}" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
-            Pedir orçamento
-          </a>
         </div>
       </li>`
     )
     .join('');
 }
+
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-add]');
+  if (!btn) return;
+  const name = btn.dataset.add;
+  quote.has(name) ? quote.delete(name) : quote.add(name);
+  saveQuote();
+  const card = btn.closest('.product');
+  card.classList.toggle('in-quote', quote.has(name));
+  btn.outerHTML = addBtn(byName(name));
+  updateQuoteUI(true);
+});
+
+// Barra flutuante + gaveta
+const bar = document.getElementById('quote-bar');
+const barCount = document.getElementById('quote-count');
+const barThumbs = document.getElementById('quote-thumbs');
+const drawer = document.getElementById('quote-drawer');
+const drawerList = document.getElementById('quote-list');
+const drawerEmpty = document.getElementById('quote-empty');
+const drawerSend = document.getElementById('quote-send');
+
+function updateQuoteUI(bump = false) {
+  const items = [...quote].map(byName).filter(Boolean);
+  const n = items.length;
+  barCount.textContent = n === 1 ? '1 item' : `${n} itens`;
+  barThumbs.innerHTML = items
+    .slice(-3)
+    .map((p) => `<img src="${IMG + p.img}" alt="" />`)
+    .join('');
+  bar.hidden = n === 0;
+  document.body.classList.toggle('has-quote', n > 0);
+  if (bump) {
+    bar.classList.remove('bump');
+    void bar.offsetWidth;
+    bar.classList.add('bump');
+  }
+  drawerList.innerHTML = items
+    .map(
+      (p) => `
+      <li>
+        <img src="${IMG + p.img}" alt="" />
+        <div><strong>${p.name}</strong><span>${LABEL[p.cat]}</span></div>
+        <button type="button" data-remove="${p.name}" aria-label="Remover ${p.name}">×</button>
+      </li>`
+    )
+    .join('');
+  drawerEmpty.hidden = n > 0;
+  drawerSend.disabled = n === 0;
+}
+
+bar.addEventListener('click', () => drawer.showModal());
+document.getElementById('quote-close').addEventListener('click', () => drawer.close());
+drawer.addEventListener('click', (e) => {
+  if (e.target === drawer) drawer.close(); // clique fora fecha
+  const rm = e.target.closest('[data-remove]');
+  if (rm) {
+    quote.delete(rm.dataset.remove);
+    saveQuote();
+    updateQuoteUI();
+    render();
+  }
+});
+document.getElementById('quote-clear').addEventListener('click', () => {
+  quote.clear();
+  saveQuote();
+  updateQuoteUI();
+  render();
+  drawer.close();
+});
+drawerSend.addEventListener('click', () => {
+  const obs = document.getElementById('quote-obs').value.trim();
+  const lines = [...quote].map((n) => `• ${n}`).join('\n');
+  const msg = `Olá, Electra Light! Gostaria de um orçamento para:\n\n${lines}${obs ? `\n\nObservações: ${obs}` : ''}`;
+  window.open(waLink(msg), '_blank', 'noopener');
+});
 
 const tabs = document.querySelectorAll('.filters [data-filter]');
 function selectFilter(filter) {
@@ -87,6 +180,7 @@ document.querySelectorAll('[data-goto]').forEach((a) =>
   a.addEventListener('click', () => selectFilter(a.dataset.goto))
 );
 render();
+updateQuoteUI();
 
 // Menu mobile
 const toggle = document.querySelector('.nav-toggle');

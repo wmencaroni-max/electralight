@@ -197,14 +197,107 @@ p { margin: 0 0 1em; }
 .product-body { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
 .product h3 { font-size: 1.08rem; margin: 0; }
 .product p { color: var(--muted); font-size: .9rem; margin: 0 0 .9rem; }
-.product .buy {
-  margin-top: auto; display: flex; align-items: center; justify-content: center; gap: .45rem;
-  padding: .7rem 1rem; border-radius: 12px; font-weight: 700; font-size: .95rem; text-decoration: none;
-  color: #fff; background: #1faa59; transition: background .2s, transform .2s;
-}
-.product .buy svg { width: 18px; fill: currentColor; }
-.product .buy:hover { background: #25d366; transform: translateY(-1px); }
+.product { animation-delay: calc(var(--i, 0) * 35ms); }
 .product:hover { box-shadow: 0 14px 40px -12px color-mix(in srgb, var(--accent) 55%, transparent); }
+.product p { margin-bottom: 0; }
+
+/* Botão "+" que vira pílula ao passar o mouse */
+.add {
+  position: absolute; z-index: 3; right: .75rem; bottom: .75rem;
+  display: flex; align-items: center; gap: 0; height: 44px; min-width: 44px; padding: 0 11px;
+  border: 0; border-radius: 999px; cursor: pointer; font: 700 .9rem var(--font);
+  color: #000; background: var(--brand);
+  box-shadow: 0 6px 18px rgb(0 0 0 / .35), 0 0 0 0 rgb(255 242 18 / .6);
+  transition: gap .25s, padding .25s, background .2s, box-shadow .3s, transform .2s;
+}
+.add-icon { display: grid; place-items: center; width: 22px; height: 22px; }
+.add-icon svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.add-label { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s; }
+.product:hover .add, .add:focus-visible { gap: .4rem; padding: 0 16px 0 12px; }
+.product:hover .add-label, .add:focus-visible .add-label { max-width: 90px; }
+.add:hover { transform: scale(1.05); }
+.add:active { transform: scale(.94); }
+.add.on { background: #000; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand), 0 6px 18px rgb(0 0 0 / .35); }
+.add.on .add-icon { animation: pop .35s ease; }
+@keyframes pop { 50% { transform: scale(1.35); } }
+@media (hover: none) { .add { gap: .4rem; padding: 0 14px 0 10px; } .add-label { max-width: 90px; } }
+
+/* Cartão escolhido ganha contorno da marca */
+.product.in-quote { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand), 0 14px 40px -16px rgb(255 242 18 / .5); }
+
+/* Barra flutuante da lista */
+.quote-bar {
+  position: fixed; z-index: 70; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .85rem; max-width: calc(100% - 7rem);
+  padding: .5rem .6rem .5rem .5rem; border-radius: 999px; cursor: pointer;
+  font: 500 .95rem var(--font); color: var(--text);
+  background: rgb(20 20 20 / .85); backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgb(255 242 18 / .45);
+  box-shadow: 0 18px 50px -10px rgb(0 0 0 / .8), 0 0 30px -8px rgb(255 242 18 / .35);
+  animation: barIn .4s cubic-bezier(.2, .8, .2, 1.2);
+}
+.quote-bar[hidden] { display: none; }
+.quote-bar.bump { animation: bump .45s ease; }
+@keyframes barIn { from { opacity: 0; transform: translate(-50%, 30px); } }
+@keyframes bump { 40% { transform: translateX(-50%) scale(1.06); } }
+.quote-thumbs { display: flex; }
+.quote-thumbs img {
+  width: 36px; height: 36px; border-radius: 50%; object-fit: contain; background: #fff;
+  border: 2px solid #141414; margin-left: -10px;
+}
+.quote-thumbs img:first-child { margin-left: 0; }
+.quote-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quote-text strong { color: var(--brand); }
+.quote-go { padding: .45rem .9rem; border-radius: 999px; background: var(--brand); color: #000; font-weight: 700; white-space: nowrap; }
+@media (max-width: 560px) {
+  .quote-rest { display: none; }
+  .quote-bar { max-width: calc(100% - 2rem); }
+  .quote-text { overflow: visible; }
+  /* catálogo em 2 colunas no celular, como lojas modernas */
+  .product-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .product-body { padding: .75rem .8rem .9rem; }
+  .product h3 { font-size: .95rem; }
+  .product p { font-size: .8rem; }
+  .product-visual .chip { top: .5rem; left: .5rem; font-size: .6rem; padding: .2rem .45rem; }
+  .add { right: .5rem; bottom: .5rem; height: 38px; min-width: 38px; padding: 0 8px; gap: 0; }
+  .add-label { max-width: 0; }
+}
+
+/* Gaveta lateral */
+.quote-drawer {
+  margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(420px, 100vw);
+  padding: 0; border: 0; border-left: 1px solid var(--line); color: var(--text); background: var(--bg-2);
+}
+.quote-drawer[open] { animation: slideIn .35s cubic-bezier(.2, .8, .2, 1); }
+.quote-drawer::backdrop { background: rgb(0 0 0 / .6); backdrop-filter: blur(3px); }
+@keyframes slideIn { from { transform: translateX(100%); } }
+.drawer-inner { display: flex; flex-direction: column; gap: 1rem; height: 100%; padding: 1.5rem; }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { margin: 0; font-size: 1.4rem; }
+.drawer-close { background: none; border: 0; color: var(--muted); font-size: 2rem; line-height: 1; cursor: pointer; }
+.drawer-close:hover { color: var(--text); }
+.drawer-empty { color: var(--muted); }
+.quote-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; overflow-y: auto; flex: 1; align-content: start; }
+.quote-list li {
+  display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: .85rem;
+  padding: .5rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line);
+}
+.quote-list img { width: 56px; height: 56px; border-radius: 10px; object-fit: contain; background: #fff; }
+.quote-list strong { display: block; font-size: .98rem; }
+.quote-list span { color: var(--muted); font-size: .8rem; }
+.quote-list button {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: none;
+  color: var(--muted); font-size: 1.3rem; cursor: pointer;
+}
+.quote-list button:hover { color: #000; background: var(--brand); border-color: var(--brand); }
+.quote-drawer .field span { font-size: .9rem; color: var(--muted); }
+.drawer-actions { display: grid; gap: .5rem; }
+.drawer-actions .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.link-btn { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; padding: .4rem; }
+.link-btn:hover { color: var(--text); }
+
+/* Quando a barra aparece, o botão do WhatsApp sobe um pouco no celular */
+@media (max-width: 560px) { body.has-quote .wa-float { bottom: 5.5rem; } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
 
 /* Representação / sobre */

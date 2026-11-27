@@ -11,6 +11,7 @@ const ICON = { laser: '✦', efeitos: '✺', fluidos: '◉', pangolin: '⌁', l8
 const LABEL = { laser: 'Laser', efeitos: 'Efeito especial', fluidos: 'Fluido', pangolin: 'Pangolin', l8: 'L8' };
 
 import { products } from './produtos.js';
+import { depoimentos } from './depoimentos.js';
 
 // Fotos salvas em public/images/produtos (origem: site antigo da Electra Light e pangolin.com)
 const IMG = import.meta.env.BASE_URL + 'images/produtos/';
@@ -316,14 +317,22 @@ document.querySelectorAll('.section-title, .cat-card, .rep-card, .info-card, .st
 
 document.getElementById('ano').textContent = new Date().getFullYear();
 
-// Seções recolhidas (privacidade e downloads): ficam fechadas; links para elas abrem e rolam até lá
+// Política de privacidade: janela que só abre pelos links "#privacidade"
+const privacyModal = document.getElementById('privacy-modal');
+document.getElementById('privacy-close').addEventListener('click', () => privacyModal.close());
+privacyModal.addEventListener('click', (e) => {
+  if (e.target === privacyModal) privacyModal.close();
+});
+
+// Downloads fica recolhido; links "#downloads" abrem e rolam até lá
 const collapsible = {
-  '#privacidade': { box: document.getElementById('privacy-details'), target: document.getElementById('privacy-details') },
+  '#privacidade': { modal: privacyModal },
   '#downloads': { box: document.getElementById('downloads-details'), target: document.getElementById('downloads') },
 };
 function openSection(hash) {
   const s = collapsible[hash];
   if (!s) return;
+  if (s.modal) return s.modal.showModal();
   s.box.open = true;
   s.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -331,12 +340,84 @@ Object.keys(collapsible).forEach((hash) =>
   document.querySelectorAll(`a[href="${hash}"]`).forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      history.replaceState(null, '', hash);
+      if (hash !== '#privacidade') history.replaceState(null, '', hash);
       openSection(hash);
     })
   )
 );
 openSection(location.hash);
+
+// ---------- Depoimentos rotativos ----------
+(function () {
+  const track = document.getElementById('dep-track');
+  const dots = document.getElementById('dep-dots');
+  const box = document.getElementById('dep-carousel');
+  if (!track) return;
+  // Os modelos (exemplo: true) só aparecem no computador (npm run dev), nunca no site publicado
+  const lista = depoimentos.filter((d) => import.meta.env.DEV || !d.exemplo);
+  if (!lista.length) {
+    document.getElementById('depoimentos').hidden = true;
+    return;
+  }
+  depoimentos.length = 0;
+  depoimentos.push(...lista);
+  track.innerHTML = depoimentos
+    .map(
+      (d, i) => `
+      <figure class="dep-card" role="group" aria-roledescription="depoimento" aria-label="${i + 1} de ${depoimentos.length}">
+        ${d.exemplo ? '<span class="dep-badge">Exemplo</span>' : ''}
+        ${d.exemplo ? '' : '<div class="dep-stars" aria-hidden="true">★★★★★</div>'}
+        <blockquote>“${d.texto}”</blockquote>
+        <figcaption>
+          <span class="dep-avatar" aria-hidden="true">${d.nome.trim().charAt(0)}</span>
+          <span><strong>${d.nome}</strong><small>${d.empresa}${d.produto ? ' · comprou ' + d.produto : ''}</small></span>
+        </figcaption>
+      </figure>`
+    )
+    .join('');
+  dots.innerHTML = depoimentos
+    .map((_, i) => `<button type="button" role="tab" aria-label="Depoimento ${i + 1}" data-i="${i}"></button>`)
+    .join('');
+  let i = 0;
+  let timer = null;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n) {
+    i = (n + depoimentos.length) % depoimentos.length;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  }
+  function play() {
+    if (reduce) return;
+    stop();
+    timer = setInterval(() => go(i + 1), 6000);
+  }
+  function stop() {
+    clearInterval(timer);
+  }
+  document.getElementById('dep-prev').addEventListener('click', () => { go(i - 1); play(); });
+  document.getElementById('dep-next').addEventListener('click', () => { go(i + 1); play(); });
+  dots.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]');
+    if (b) { go(+b.dataset.i); play(); }
+  });
+  // pausa quando o mouse ou o foco está no carrossel
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', play);
+  box.addEventListener('focusin', stop);
+  box.addEventListener('focusout', play);
+  // arrastar no celular
+  let x0 = null;
+  track.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+    play();
+  });
+  go(0);
+  play();
+})();
 
 // Aviso de uso de dados: aparece até o visitante clicar em OK
 const consent = document.getElementById('consent');

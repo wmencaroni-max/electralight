@@ -190,6 +190,21 @@
       </div>
     </section>
 
+    <!-- DEPOIMENTOS -->
+    <section class="section" id="depoimentos" aria-labelledby="dep-title" aria-roledescription="carrossel">
+      <div class="container">
+        <h2 id="dep-title" class="section-title">O que dizem nossos clientes</h2>
+        <div class="dep-carousel" id="dep-carousel">
+          <div class="dep-track" id="dep-track" aria-live="polite"></div>
+          <div class="dep-controls">
+            <button type="button" class="dep-arrow" id="dep-prev" aria-label="Depoimento anterior">‹</button>
+            <div class="dep-dots" id="dep-dots" role="tablist" aria-label="Escolher depoimento"></div>
+            <button type="button" class="dep-arrow" id="dep-next" aria-label="Próximo depoimento">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SUPORTE -->
     <section class="section" id="suporte" aria-labelledby="sup-title">
       <div class="container">
@@ -373,15 +388,24 @@
       </div>
     </section>
 
-    <!-- POLÍTICA DE PRIVACIDADE -->
-    <section class="section privacy" id="privacidade" aria-labelledby="priv-title">
-      <div class="container">
-        <details class="privacy-details" id="privacy-details">
-        <summary>
-          <h2 id="priv-title">Política de privacidade</h2>
-          <span class="privacy-toggle" aria-hidden="true"></span>
-        </summary>
-        <p class="muted">Resumo de como tratamos seus dados, de acordo com a LGPD (Lei 13.709/2018). Última atualização: novembro de 2026.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="ano"></span> Electra Light. Todos os direitos reservados.</p>
+      <span class="footer-links">
+        <a href="#privacidade">Política de privacidade</a>
+        <a href="https://www.facebook.com/electralight.com.br" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/channel/UCT4BwqctoV2Y8LbVqprKhww" target="_blank" rel="noopener">YouTube</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Política de privacidade (abre pelo link do rodapé) -->
+  <dialog class="privacy-modal" id="privacy-modal" aria-labelledby="priv-title">
+    <button type="button" class="pm-close" id="privacy-close" aria-label="Fechar">×</button>
+    <h2 id="priv-title">Política de privacidade</h2>
+    <p class="muted">Resumo de como tratamos seus dados, de acordo com a LGPD (Lei 13.709/2018). Última atualização: novembro de 2026.</p>
         <div class="privacy-grid">
           <div>
             <h3>Quais dados coletamos</h3>
@@ -404,20 +428,7 @@
             <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:electra@electralight.com.br">electra@electralight.com.br</a>.</p>
           </div>
         </div>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="ano"></span> Electra Light. Todos os direitos reservados.</p>
-      <span class="footer-links">
-        <a href="#privacidade">Política de privacidade</a>
-        <a href="https://www.facebook.com/electralight.com.br" target="_blank" rel="noopener">Facebook</a>
-      </span>
-    </div>
-  </footer>
+  </dialog>
 
   <!-- Aviso de uso de dados -->
   <div class="consent-banner" id="consent" role="region" aria-label="Aviso de uso de dados" hidden>

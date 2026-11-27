@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.electralight.com.br/sitemap.xml

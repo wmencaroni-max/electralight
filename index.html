@@ -260,7 +260,7 @@
           </div>
           <label class="consent">
             <input type="checkbox" name="lgpd" required />
-            <span>Autorizo o uso dos meus dados para retorno deste contato (LGPD).</span>
+            <span>Autorizo o uso dos meus dados para retorno deste contato, conforme a <a href="#privacidade">política de privacidade</a> (LGPD).</span>
           </label>
           <button class="btn" type="submit">Enviar pelo WhatsApp</button>
           <p class="form-status" role="status" aria-live="polite"></p>
@@ -292,18 +292,56 @@
         </div>
       </div>
     </section>
+
+    <!-- POLÍTICA DE PRIVACIDADE -->
+    <section class="section privacy" id="privacidade" aria-labelledby="priv-title">
+      <div class="container">
+        <details class="privacy-details" id="privacy-details">
+        <summary>
+          <h2 id="priv-title">Política de privacidade</h2>
+          <span class="privacy-toggle" aria-hidden="true"></span>
+        </summary>
+        <p class="muted">Resumo de como tratamos seus dados, de acordo com a LGPD (Lei 13.709/2018). Última atualização: novembro de 2026.</p>
+        <div class="privacy-grid">
+          <div>
+            <h3>Quais dados coletamos</h3>
+            <p>Nome, e-mail e mensagem, só quando você preenche o formulário de contato ou envia um pedido de orçamento.</p>
+          </div>
+          <div>
+            <h3>Para que usamos</h3>
+            <p>Apenas para responder seu contato e enviar orçamentos. Não vendemos nem compartilhamos seus dados com terceiros.</p>
+          </div>
+          <div>
+            <h3>Dados no seu navegador</h3>
+            <p>Sua lista de orçamento e o aviso de dados ficam salvos só no seu navegador. Você pode apagá-los limpando os dados do site.</p>
+          </div>
+          <div>
+            <h3>Serviços de terceiros</h3>
+            <p>O WhatsApp e o mapa do Google Maps têm políticas de privacidade próprias, que valem quando você os usa.</p>
+          </div>
+          <div>
+            <h3>Seus direitos</h3>
+            <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:electra@electralight.com.br">electra@electralight.com.br</a>.</p>
+          </div>
+        </div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="ano"></span> Electra Light. Todos os direitos reservados.</p>
-      <a href="https://www.facebook.com/electralight.com.br" target="_blank" rel="noopener">Facebook</a>
+      <span class="footer-links">
+        <a href="#privacidade">Política de privacidade</a>
+        <a href="https://www.facebook.com/electralight.com.br" target="_blank" rel="noopener">Facebook</a>
+      </span>
     </div>
   </footer>
 
   <!-- Aviso de uso de dados -->
   <div class="consent-banner" id="consent" role="region" aria-label="Aviso de uso de dados" hidden>
-    <p>Este site guarda algumas informações no seu navegador, como sua lista de orçamento, para melhorar sua experiência.</p>
+    <p>Este site guarda algumas informações no seu navegador, como sua lista de orçamento, para melhorar sua experiência. <a href="#privacidade">Saiba mais</a></p>
     <button type="button" id="consent-ok">OK</button>
   </div>
 

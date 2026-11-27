@@ -374,6 +374,33 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
   .map-info { width: auto; margin: 0; border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
 }
 
+/* Política de privacidade (compacta) */
+.privacy { padding-block: 1.5rem; }
+.privacy-details { border-top: 0; padding: 0; }
+.privacy-details > summary {
+  list-style: none; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer;
+  padding: .5rem .2rem; color: var(--muted);
+}
+.privacy-details > summary::-webkit-details-marker { display: none; }
+.privacy-details > summary h2 { margin: 0; font-size: 1rem; font-weight: 600; color: inherit; }
+.privacy-details > summary:hover { color: var(--text); }
+.privacy-toggle {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: transform .25s;
+}
+.privacy-toggle::before, .privacy-toggle::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.privacy-toggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s; }
+.privacy-details[open] .privacy-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.privacy-details[open] > summary { color: var(--text); }
+.privacy-details[open] > :not(summary) { animation: fadeIn .3s ease both; }
+.privacy-details > p.muted { margin: .5rem 0 0; }
+.privacy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.privacy-grid > div { padding: 1.1rem 1.2rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.privacy-grid h3 { font-size: .95rem; margin-bottom: .4rem; color: var(--brand); }
+.privacy-grid p { font-size: .85rem; color: var(--muted); margin: 0; }
+
 /* Aviso de uso de dados (discreto, canto inferior esquerdo) */
 .consent-banner {
   position: fixed; z-index: 80; left: 1rem; bottom: 1rem; max-width: 340px;
@@ -385,6 +412,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
 }
 .consent-banner[hidden] { display: none; }
 .consent-banner p { margin: 0; font-size: .78rem; line-height: 1.45; color: var(--muted); }
+.consent-banner a { color: var(--text); }
+.footer-links { display: flex; gap: 1.25rem; }
 .consent-banner button {
   flex-shrink: 0; padding: .45rem 1rem; border: 0; border-radius: 999px; cursor: pointer;
   font: 700 .82rem var(--font); color: #000; background: var(--brand);

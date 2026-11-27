@@ -242,6 +242,21 @@ document.querySelectorAll('.section-title, .cat-card, .rep-card, .info-card, .st
 
 document.getElementById('ano').textContent = new Date().getFullYear();
 
+// Política de privacidade: fica fechada; links "#privacidade" abrem e rolam até ela
+const privacy = document.getElementById('privacy-details');
+function openPrivacy() {
+  privacy.open = true;
+  privacy.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.querySelectorAll('a[href="#privacidade"]').forEach((a) =>
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', '#privacidade');
+    openPrivacy();
+  })
+);
+if (location.hash === '#privacidade') openPrivacy();
+
 // Aviso de uso de dados: aparece até o visitante clicar em OK
 const consent = document.getElementById('consent');
 if (!localStorage.getItem('electra-aviso-ok')) {

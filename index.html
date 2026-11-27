@@ -28,6 +28,15 @@
     "foundingDate": "2003-01",
     "email": "electra@electralight.com.br",
     "telephone": "+55-11-4425-7841",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Margarida, 43 - Vila Vilma",
+      "addressLocality": "Santo André",
+      "addressRegion": "SP",
+      "postalCode": "09015-710",
+      "addressCountry": "BR"
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=R.+Margarida%2C+43+-+Vila+Vilma%2C+Santo+Andr%C3%A9+-+SP%2C+09015-710",
     "sameAs": ["https://www.facebook.com/electralight.com.br"],
     "contactPoint": [{
       "@type": "ContactPoint",
@@ -220,6 +229,7 @@
             <li><span>WhatsApp / telefone</span><a href="tel:+551144257841">+55 11 4425-7841</a></li>
             <li><span>E-mail</span><a href="mailto:electra@electralight.com.br">electra@electralight.com.br</a></li>
             <li><span>Horário</span>Seg. a sex., 9h–12h e 13h30–17h</li>
+            <li><span>Endereço</span><a href="https://www.google.com/maps/search/?api=1&amp;query=R.+Margarida%2C+43+-+Vila+Vilma%2C+Santo+Andr%C3%A9+-+SP%2C+09015-710" target="_blank" rel="noopener">R. Margarida, 43 – Vila Vilma, Santo André – SP</a></li>
           </ul>
         </div>
         <form class="form" id="contact-form" novalidate>
@@ -255,6 +265,31 @@
           <button class="btn" type="submit">Enviar pelo WhatsApp</button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
+      </div>
+
+      <!-- MAPA -->
+      <div class="container">
+        <div class="map-card" id="localizacao">
+          <iframe
+            class="map-frame"
+            title="Mapa: Electra Light, R. Margarida, 43 – Vila Vilma, Santo André – SP"
+            src="https://www.google.com/maps?q=R.+Margarida,+43+-+Vila+Vilma,+Santo+Andr%C3%A9+-+SP,+09015-710&amp;z=16&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <div class="map-info">
+            <p class="tag">Onde estamos</p>
+            <h3>Electra Light</h3>
+            <address>R. Margarida, 43 – Vila Vilma<br />Santo André – SP · 09015-710</address>
+            <div class="map-actions">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Margarida%2C+43+-+Vila+Vilma%2C+Santo+Andr%C3%A9+-+SP%2C+09015-710" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+                Abrir no Google Maps
+              </a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.+Margarida%2C+43+-+Vila+Vilma%2C+Santo+Andr%C3%A9+-+SP%2C+09015-710" target="_blank" rel="noopener">Como chegar</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

@@ -241,3 +241,16 @@ document.querySelectorAll('.section-title, .cat-card, .rep-card, .info-card, .st
 });
 
 document.getElementById('ano').textContent = new Date().getFullYear();
+
+// Aviso de uso de dados: aparece até o visitante clicar em OK
+const consent = document.getElementById('consent');
+if (!localStorage.getItem('electra-aviso-ok')) {
+  consent.hidden = false;
+  document.body.classList.add('consent-open');
+}
+document.getElementById('consent-ok').addEventListener('click', () => {
+  localStorage.setItem('electra-aviso-ok', '1');
+  consent.classList.add('closing');
+  document.body.classList.remove('consent-open');
+  setTimeout(() => (consent.hidden = true), 250);
+});

@@ -374,6 +374,29 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
   .map-info { width: auto; margin: 0; border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
 }
 
+/* Aviso de uso de dados (discreto, canto inferior esquerdo) */
+.consent-banner {
+  position: fixed; z-index: 80; left: 1rem; bottom: 1rem; max-width: 340px;
+  display: flex; align-items: center; gap: .85rem;
+  padding: .7rem .7rem .7rem 1rem; border-radius: 12px;
+  background: rgb(20 20 20 / .92); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); box-shadow: 0 10px 30px -10px rgb(0 0 0 / .7);
+  animation: consentIn .35s ease;
+}
+.consent-banner[hidden] { display: none; }
+.consent-banner p { margin: 0; font-size: .78rem; line-height: 1.45; color: var(--muted); }
+.consent-banner button {
+  flex-shrink: 0; padding: .45rem 1rem; border: 0; border-radius: 999px; cursor: pointer;
+  font: 700 .82rem var(--font); color: #000; background: var(--brand);
+}
+.consent-banner button:hover { filter: brightness(.92); }
+.consent-banner.closing { opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s; }
+@keyframes consentIn { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 560px) {
+  .consent-banner { right: 5.25rem; max-width: none; }
+  body.consent-open .quote-bar { bottom: 6.5rem; }
+}
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .9rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
